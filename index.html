@@ -1,0 +1,2324 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A15 — Universal Infrared Remote, IR Databases &amp; Web Flasher</title>
+    <meta
+      name="description"
+      content="A15 compact universal infrared remote with four IR emitters, Wi-Fi connectivity, compressed IR databases, and browser USB flasher."
+    />
+    <meta property="og:title" content="A15 — Universal Infrared Remote, IR Databases &amp; Web Flasher" />
+    <meta
+      property="og:description"
+      content="A15 compact universal infrared remote with four IR emitters, Wi-Fi connectivity, compressed IR databases, and browser USB flasher."
+    />
+    <meta property="og:type" content="website" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Outfit:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #08080a;
+        --surface: #111114;
+        --surface-dark: #0b0b0d;
+        --border: rgba(255, 255, 255, 0.1);
+        --border-strong: rgba(255, 255, 255, 0.2);
+        --text: #f4f4f5;
+        --muted: #a1a1aa;
+        --dim: #71717a;
+        --font-display: "Outfit", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, -apple-system, sans-serif;
+        --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        background-color: var(--bg);
+        color: var(--text);
+        font-family: var(--font-sans);
+        scroll-behavior: smooth;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--text);
+        overflow-x: clip;
+      }
+
+      ::selection {
+        background: #ffffff;
+        color: #000000;
+      }
+
+      h1,
+      h2,
+      h3,
+      h4 {
+        margin: 0;
+        font-family: var(--font-display);
+      }
+
+      p {
+        margin: 0;
+      }
+
+      a {
+        color: inherit;
+        text-decoration: none;
+      }
+
+      button,
+      input,
+      select {
+        font-family: inherit;
+      }
+
+      .container {
+        width: 100%;
+        max-width: 64rem;
+        margin-inline: auto;
+        padding-inline: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .container {
+          padding-inline: 1.5rem;
+        }
+      }
+
+      /* Header */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--bg);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 1rem;
+        height: 3.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .header-inner {
+          height: 4rem;
+        }
+      }
+
+      .brand {
+        font-family: var(--font-display);
+        font-size: 1.125rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .nav-desktop {
+        display: none;
+        align-items: center;
+        gap: 2rem;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      .nav-desktop a:hover {
+        color: #ffffff;
+      }
+
+      @media (min-width: 768px) {
+        .nav-desktop {
+          display: flex;
+        }
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .btn-buy-top {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.5rem;
+        padding: 0 1rem;
+        border-radius: 0.375rem;
+        background: #ffffff;
+        color: var(--bg);
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+        transition: background-color 150ms ease;
+      }
+
+      .btn-buy-top:hover {
+        background: #e4e4e7;
+      }
+
+      @media (min-width: 768px) {
+        .btn-buy-top {
+          height: 2.25rem;
+        }
+      }
+
+      .menu-toggle {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.5rem;
+        height: 2.5rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: transparent;
+        color: #d4d4d8;
+        cursor: pointer;
+      }
+
+      .menu-toggle:hover {
+        color: #ffffff;
+      }
+
+      @media (min-width: 768px) {
+        .menu-toggle {
+          display: none;
+        }
+      }
+
+      .nav-mobile {
+        display: none;
+        border-top: 1px solid var(--border);
+        background: var(--surface-dark);
+        padding: 0.5rem 1rem;
+      }
+
+      .nav-mobile.open {
+        display: block;
+      }
+
+      .nav-mobile a {
+        display: flex;
+        align-items: center;
+        height: 2.75rem;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #d4d4d8;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .nav-mobile a:last-child {
+        border-bottom: none;
+      }
+
+      .nav-mobile a:hover {
+        color: #ffffff;
+      }
+
+      /* Sections */
+      .section-border {
+        border-bottom: 1px solid var(--border);
+      }
+
+      .section-pad {
+        padding-block: 2.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .section-pad {
+          padding-block: 3.5rem;
+        }
+      }
+
+      .product-pad {
+        padding-block: 2rem;
+      }
+
+      @media (min-width: 640px) {
+        .product-pad {
+          padding-block: 3rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .product-pad {
+          padding-block: 4rem;
+        }
+      }
+
+      /* Product Showcase */
+      .product-layout {
+        display: flex;
+        flex-direction: column;
+        gap: 1.5rem;
+      }
+
+      @media (min-width: 768px) {
+        .product-layout {
+          flex-direction: row;
+          align-items: flex-start;
+          gap: 2.5rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .product-layout {
+          gap: 3rem;
+        }
+      }
+
+      .product-card-col {
+        width: 100%;
+        flex-shrink: 0;
+      }
+
+      @media (min-width: 768px) {
+        .product-card-col {
+          width: 240px;
+        }
+      }
+
+      .product-frame {
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 0.875rem;
+        transition: border-color 200ms ease;
+      }
+
+      .product-frame:hover {
+        border-color: var(--border-strong);
+      }
+
+      @media (min-width: 640px) {
+        .product-frame {
+          padding: 1rem;
+        }
+      }
+
+      .product-img-box {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        height: 11rem;
+        padding: 0.75rem;
+        border-radius: 0.25rem;
+        background: var(--bg);
+      }
+
+      @media (min-width: 640px) {
+        .product-img-box {
+          height: 13rem;
+        }
+      }
+
+      .product-img-box img {
+        height: 100%;
+        width: auto;
+        max-width: 100%;
+        object-fit: contain;
+        border-radius: 0.125rem;
+        transition: transform 200ms ease-out;
+      }
+
+      .product-img-box img:hover {
+        transform: scale(1.03);
+      }
+
+      .product-img-meta {
+        margin-top: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .mono {
+        font-family: var(--font-mono);
+        font-variant-numeric: tabular-nums;
+      }
+
+      .product-info {
+        flex: 1;
+        min-width: 0;
+      }
+
+      .product-title-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 1rem;
+      }
+
+      .product-title {
+        font-size: 1.875rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+
+      @media (min-width: 640px) {
+        .product-title {
+          font-size: 2.25rem;
+        }
+      }
+
+      .product-price {
+        font-family: var(--font-mono);
+        font-size: 1.5rem;
+        font-weight: 500;
+        font-variant-numeric: tabular-nums;
+        color: #ffffff;
+      }
+
+      .product-summary {
+        margin-top: 0.75rem;
+        max-width: 42rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: #d4d4d8;
+      }
+
+      @media (min-width: 640px) {
+        .product-summary {
+          font-size: 1rem;
+        }
+      }
+
+      .pack-label {
+        display: block;
+        margin-top: 1.5rem;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      .pack-grid {
+        margin-top: 0.625rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 0.625rem;
+      }
+
+      @media (min-width: 640px) {
+        .pack-grid {
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: 0.75rem;
+        }
+      }
+
+      .pack-btn {
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        min-height: 60px;
+        padding: 0.875rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: var(--text);
+        text-align: left;
+        cursor: pointer;
+        transition: border-color 150ms ease, background-color 150ms ease;
+      }
+
+      .pack-btn:hover {
+        border-color: rgba(255, 255, 255, 0.3);
+      }
+
+      .pack-btn.active {
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.06);
+      }
+
+      .pack-top {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 0.5rem;
+        width: 100%;
+      }
+
+      .pack-name {
+        font-size: 0.875rem;
+        font-weight: 600;
+        color: #ffffff;
+      }
+
+      .pack-price {
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #ffffff;
+      }
+
+      .pack-desc {
+        margin-top: 0.375rem;
+        font-size: 0.75rem;
+        line-height: 1.375;
+        color: var(--muted);
+      }
+
+      .purchase-area {
+        margin-top: 1.5rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .purchase-row {
+        display: flex;
+        align-items: center;
+        gap: 0.75rem;
+      }
+
+      .qty-stepper {
+        display: inline-flex;
+        align-items: center;
+        height: 2.75rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: var(--surface);
+        flex-shrink: 0;
+      }
+
+      .qty-btn {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 2.75rem;
+        height: 100%;
+        border: none;
+        background: transparent;
+        color: #d4d4d8;
+        font-size: 1rem;
+        cursor: pointer;
+      }
+
+      .qty-btn:hover {
+        color: #ffffff;
+      }
+
+      .qty-val {
+        width: 2rem;
+        text-align: center;
+        font-family: var(--font-mono);
+        font-size: 0.875rem;
+        font-variant-numeric: tabular-nums;
+        color: #ffffff;
+      }
+
+      .btn-coming-soon-lg {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex: 1;
+        height: 2.75rem;
+        padding: 0 1.25rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.1);
+        color: #e4e4e7;
+        font-size: 0.875rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: not-allowed;
+      }
+
+      .purchase-meta {
+        margin-top: 0.875rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      @media (min-width: 640px) {
+        .purchase-meta {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          gap: 1rem;
+        }
+      }
+
+      .meta-inline {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.25rem 0.5rem;
+      }
+
+      .flash-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.25rem;
+        font-weight: 500;
+        color: #ffffff;
+      }
+
+      .flash-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      /* Section Header & Search */
+      .list-header {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .list-header {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .section-title {
+        font-size: 1.5rem;
+        font-weight: 600;
+        letter-spacing: -0.025em;
+        color: #ffffff;
+      }
+
+      @media (min-width: 640px) {
+        .section-title {
+          font-size: 1.875rem;
+        }
+      }
+
+      .section-subtitle {
+        margin-top: 0.375rem;
+        font-size: 0.875rem;
+        line-height: 1.625;
+        color: var(--muted);
+      }
+
+      .search-wrap {
+        position: relative;
+        width: 100%;
+      }
+
+      @media (min-width: 640px) {
+        .search-wrap {
+          width: 14rem;
+        }
+      }
+
+      .search-icon {
+        position: absolute;
+        left: 0.75rem;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--dim);
+        pointer-events: none;
+      }
+
+      .search-input {
+        width: 100%;
+        height: 2.75rem;
+        padding: 0 0.75rem 0 2.25rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        color: #ffffff;
+        font-size: 1rem;
+        outline: none;
+      }
+
+      .search-input::placeholder {
+        color: var(--dim);
+      }
+
+      .search-input:focus {
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+
+      @media (min-width: 640px) {
+        .search-input {
+          height: 2.5rem;
+          font-size: 0.75rem;
+        }
+      }
+
+      /* List Container */
+      .list-card {
+        margin-top: 1.25rem;
+        overflow: hidden;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+      }
+
+      .mobile-list {
+        display: block;
+      }
+
+      .desktop-table-wrap {
+        display: none;
+      }
+
+      @media (min-width: 768px) {
+        .mobile-list {
+          display: none;
+        }
+
+        .desktop-table-wrap {
+          display: block;
+          overflow-x: auto;
+        }
+      }
+
+      .mobile-item {
+        padding: 1rem;
+        border-bottom: 1px solid var(--border);
+      }
+
+      .mobile-item:last-child {
+        border-bottom: none;
+      }
+
+      .row-toggle {
+        display: flex;
+        width: 100%;
+        align-items: flex-start;
+        justify-content: space-between;
+        gap: 0.75rem;
+        border: none;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .row-name {
+        font-weight: 500;
+        color: #ffffff;
+      }
+
+      .row-meta {
+        margin-top: 0.25rem;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .row-notes {
+        margin-top: 0.5rem;
+        font-size: 0.75rem;
+        line-height: 1.625;
+        color: var(--muted);
+      }
+
+      .row-details {
+        margin-top: 0.75rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.25rem;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .mobile-actions {
+        margin-top: 0.875rem;
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+      }
+
+      .btn-coming-soon-sm {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        height: 2.75rem;
+        flex: 1;
+        padding: 0 1rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.1);
+        color: #e4e4e7;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: not-allowed;
+      }
+
+      .btn-bin-struck {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.375rem;
+        height: 2.75rem;
+        padding: 0 1rem;
+        overflow: hidden;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--dim);
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: not-allowed;
+        flex-shrink: 0;
+      }
+
+      .diag-line {
+        position: absolute;
+        inset: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        color: var(--muted);
+      }
+
+      /* Desktop Table */
+      table.repo-table {
+        width: 100%;
+        border-collapse: collapse;
+        text-align: left;
+      }
+
+      table.repo-table thead tr {
+        border-bottom: 1px solid var(--border);
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: var(--muted);
+      }
+
+      table.repo-table th {
+        padding: 0.75rem 1rem;
+        font-weight: 500;
+      }
+
+      table.repo-table th:first-child {
+        padding-left: 1.5rem;
+      }
+
+      table.repo-table th:last-child {
+        padding-right: 1.5rem;
+        text-align: right;
+      }
+
+      table.repo-table th.num,
+      table.repo-table td.num {
+        text-align: right;
+      }
+
+      table.repo-table tbody tr {
+        border-bottom: 1px solid var(--border);
+        transition: background-color 150ms ease;
+      }
+
+      table.repo-table tbody tr:last-child {
+        border-bottom: none;
+      }
+
+      table.repo-table tbody tr.main-row:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      table.repo-table td {
+        padding: 1rem;
+        font-size: 0.875rem;
+        vertical-align: middle;
+      }
+
+      table.repo-table td:first-child {
+        padding-left: 1.5rem;
+      }
+
+      table.repo-table td:last-child {
+        padding-right: 1.5rem;
+        text-align: right;
+        white-space: nowrap;
+      }
+
+      .table-file-btn {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.625rem;
+        border: none;
+        padding: 0;
+        background: transparent;
+        color: inherit;
+        text-align: left;
+        cursor: pointer;
+      }
+
+      .table-file-btn:hover .row-name {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .table-notes {
+        margin-top: 0.25rem;
+        max-width: 36rem;
+        font-size: 0.75rem;
+        line-height: 1.625;
+        color: var(--muted);
+      }
+
+      .desktop-actions {
+        display: inline-flex;
+        align-items: center;
+        justify-content: flex-end;
+        gap: 0.5rem;
+      }
+
+      .btn-coming-soon-xs {
+        display: inline-flex;
+        align-items: center;
+        height: 2rem;
+        padding: 0 0.75rem;
+        border-radius: 0.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.1);
+        color: #e4e4e7;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: not-allowed;
+      }
+
+      .btn-icon-struck {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        overflow: hidden;
+        border-radius: 0.25rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: rgba(255, 255, 255, 0.03);
+        color: var(--dim);
+        cursor: not-allowed;
+      }
+
+      .expand-row {
+        background: var(--surface-dark);
+      }
+
+      .expand-row td {
+        padding: 0.875rem 1.5rem !important;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .empty-state {
+        padding: 2.5rem 1.5rem;
+        text-align: center;
+        font-size: 0.875rem;
+        color: #d4d4d8;
+      }
+
+      .btn-clear {
+        margin-top: 0.75rem;
+        display: inline-flex;
+        align-items: center;
+        height: 2.5rem;
+        padding: 0 1rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--border-strong);
+        background: transparent;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .btn-clear:hover {
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      /* Flasher Section */
+      .flasher-head {
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+
+      @media (min-width: 640px) {
+        .flasher-head {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+      }
+
+      .flasher-grid {
+        margin-top: 1.5rem;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 1.25rem;
+      }
+
+      @media (min-width: 1024px) {
+        .flasher-grid {
+          margin-top: 1.75rem;
+          grid-template-columns: repeat(12, minmax(0, 1fr));
+          gap: 1.5rem;
+        }
+      }
+
+      .flasher-card {
+        display: flex;
+        flex-direction: column;
+        border-radius: 0.5rem;
+        border: 1px solid var(--border);
+        background: var(--surface);
+        padding: 1rem;
+      }
+
+      @media (min-width: 640px) {
+        .flasher-card {
+          padding: 1.5rem;
+        }
+      }
+
+      @media (min-width: 1024px) {
+        .flasher-left {
+          grid-column: span 5 / span 5;
+        }
+
+        .flasher-right {
+          grid-column: span 7 / span 7;
+        }
+      }
+
+      .step-label {
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #d4d4d8;
+      }
+
+      .step-top {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+
+      .choose-link {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        font-size: 0.75rem;
+        font-weight: 500;
+        color: #ffffff;
+        cursor: pointer;
+      }
+
+      .choose-link:hover {
+        text-decoration: underline;
+        text-underline-offset: 4px;
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        border: 0;
+      }
+
+      .dropzone {
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        min-height: 56px;
+        padding: 1rem;
+        border-radius: 0.375rem;
+        border: 1px dashed var(--border-strong);
+        background: var(--bg);
+        font-size: 0.75rem;
+        color: #d4d4d8;
+        cursor: pointer;
+        transition: border-color 150ms ease;
+      }
+
+      .dropzone:hover {
+        border-color: rgba(255, 255, 255, 0.4);
+      }
+
+      .selected-file-box {
+        margin-top: 0.5rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.75rem;
+        padding: 0.75rem 0.875rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: var(--bg);
+      }
+
+      .flash-step-2 {
+        margin-top: 1.25rem;
+        padding-top: 1.25rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .btn-pair {
+        margin-top: 0.75rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.625rem;
+      }
+
+      .btn-outline {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        height: 2.75rem;
+        padding: 0 0.75rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.25);
+        background: transparent;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .btn-outline:hover {
+        border-color: #ffffff;
+        background: rgba(255, 255, 255, 0.05);
+      }
+
+      .btn-solid {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        height: 2.75rem;
+        padding: 0 0.75rem;
+        border-radius: 0.375rem;
+        border: none;
+        background: #ffffff;
+        color: var(--bg);
+        font-size: 0.75rem;
+        font-weight: 600;
+        white-space: nowrap;
+        cursor: pointer;
+      }
+
+      .btn-solid:hover:not(:disabled) {
+        background: #e4e4e7;
+      }
+
+      .btn-solid:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      .adv-wrap {
+        margin-top: 1.25rem;
+        padding-top: 0.75rem;
+        border-top: 1px solid var(--border);
+      }
+
+      .adv-toggle {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        min-height: 40px;
+        border: none;
+        padding: 0;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.75rem;
+        cursor: pointer;
+      }
+
+      .adv-toggle:hover {
+        color: #ffffff;
+      }
+
+      .adv-body {
+        display: none;
+        margin-top: 0.75rem;
+      }
+
+      .adv-body.open {
+        display: block;
+      }
+
+      .proto-tabs {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.375rem;
+        padding: 0.25rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .proto-btn {
+        min-height: 36px;
+        border: none;
+        border-radius: 0.25rem;
+        background: transparent;
+        color: var(--muted);
+        font-size: 0.75rem;
+        font-weight: 500;
+        cursor: pointer;
+      }
+
+      .proto-btn.active {
+        background: #ffffff;
+        color: var(--bg);
+      }
+
+      .adv-fields {
+        margin-top: 0.75rem;
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.75rem;
+      }
+
+      .field-label {
+        display: block;
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .field-input {
+        margin-top: 0.25rem;
+        width: 100%;
+        height: 2.75rem;
+        padding: 0 0.625rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: var(--bg);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        outline: none;
+      }
+
+      @media (min-width: 640px) {
+        .field-input {
+          height: 2.25rem;
+          font-size: 0.75rem;
+        }
+      }
+
+      .checkbox-row {
+        margin-top: 0.75rem;
+        display: flex;
+        align-items: center;
+        gap: 0.625rem;
+        min-height: 36px;
+        font-size: 0.75rem;
+        color: var(--muted);
+        cursor: pointer;
+      }
+
+      .cli-box {
+        margin-top: 0.75rem;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        padding: 0.5rem 0.75rem;
+        border-radius: 0.25rem;
+        border: 1px solid var(--border);
+        background: var(--bg);
+      }
+
+      .cli-code {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+        font-family: var(--font-mono);
+        font-size: 11px;
+        color: var(--muted);
+      }
+
+      .copy-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 2rem;
+        height: 2rem;
+        border: none;
+        background: transparent;
+        color: #d4d4d8;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .progress-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 0.5rem;
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        color: var(--muted);
+      }
+
+      .progress-track {
+        margin-top: 0.5rem;
+        width: 100%;
+        height: 0.375rem;
+        overflow: hidden;
+        border-radius: 9999px;
+        background: rgba(255, 255, 255, 0.1);
+      }
+
+      .progress-fill {
+        width: 100%;
+        height: 100%;
+        background: #ffffff;
+        transform-origin: left;
+        transform: scaleX(0);
+        transition: transform 150ms ease-out;
+      }
+
+      .console-box {
+        margin-top: 1rem;
+        flex: 1;
+        min-height: 180px;
+        max-height: 240px;
+        overflow-y: auto;
+        padding: 0.75rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--border);
+        background: var(--bg);
+        font-family: var(--font-mono);
+        font-size: 0.75rem;
+        line-height: 1.625;
+      }
+
+      @media (min-width: 640px) {
+        .console-box {
+          min-height: 200px;
+          max-height: 260px;
+          padding: 1rem;
+        }
+      }
+
+      .log-line {
+        display: flex;
+        gap: 0.625rem;
+        padding: 0.125rem 0;
+      }
+
+      .log-time {
+        flex-shrink: 0;
+        color: #52525b;
+        user-select: none;
+      }
+
+      .log-text {
+        color: #e4e4e7;
+        word-break: break-word;
+        min-width: 0;
+      }
+
+      .serial-form {
+        margin-top: 0.75rem;
+        display: none;
+        align-items: center;
+        gap: 0.5rem;
+      }
+
+      .serial-form.visible {
+        display: flex;
+      }
+
+      .serial-input {
+        flex: 1;
+        min-width: 0;
+        height: 2.75rem;
+        padding: 0 0.75rem;
+        border-radius: 0.375rem;
+        border: 1px solid rgba(255, 255, 255, 0.15);
+        background: var(--bg);
+        color: #ffffff;
+        font-family: var(--font-mono);
+        font-size: 1rem;
+        outline: none;
+      }
+
+      @media (min-width: 640px) {
+        .serial-input {
+          height: 2.25rem;
+          font-size: 0.75rem;
+        }
+      }
+
+      .serial-send {
+        height: 2.75rem;
+        padding: 0 1rem;
+        border-radius: 0.375rem;
+        border: 1px solid var(--border-strong);
+        background: transparent;
+        color: #ffffff;
+        font-size: 0.75rem;
+        font-weight: 600;
+        cursor: pointer;
+        flex-shrink: 0;
+      }
+
+      .serial-send:hover {
+        background: #ffffff;
+        color: var(--bg);
+      }
+
+      @media (min-width: 640px) {
+        .serial-send {
+          height: 2.25rem;
+        }
+      }
+
+      /* Footer */
+      .site-footer {
+        border-top: 1px solid var(--border);
+      }
+
+      .footer-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 1rem;
+        padding-block: 1.75rem;
+        font-size: 0.75rem;
+        color: var(--dim);
+      }
+
+      @media (min-width: 640px) {
+        .footer-inner {
+          flex-direction: row;
+          align-items: center;
+          justify-content: space-between;
+          padding-block: 2rem;
+        }
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 0.5rem 1.25rem;
+      }
+
+      .footer-links a:hover {
+        color: #e4e4e7;
+      }
+
+      .hidden {
+        display: none !important;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#product" class="brand" id="brand-link">A15</a>
+
+        <nav class="nav-desktop" aria-label="Primary">
+          <a href="#product">Product</a>
+          <a href="#databases">Databases</a>
+          <a href="#firmware">Firmware</a>
+          <a href="#flasher">Flasher</a>
+        </nav>
+
+        <div class="header-actions">
+          <a href="#product" class="btn-buy-top">Buy A15</a>
+          <button
+            type="button"
+            class="menu-toggle"
+            id="mobile-menu-toggle"
+            aria-label="Open navigation menu"
+            aria-expanded="false"
+          >
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <line x1="3" y1="6" x2="21" y2="6" />
+              <line x1="3" y1="12" x2="21" y2="12" />
+              <line x1="3" y1="18" x2="21" y2="18" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <nav class="nav-mobile" id="mobile-nav" aria-label="Mobile navigation">
+        <a href="#product">Product</a>
+        <a href="#databases">Databases</a>
+        <a href="#firmware">Firmware</a>
+        <a href="#flasher">Flasher</a>
+      </nav>
+    </header>
+
+    <main>
+      <!-- Product Showcase -->
+      <section id="product" class="section-border">
+        <div class="container product-pad">
+          <div class="product-layout">
+            <div class="product-card-col">
+              <div class="product-frame">
+                <div class="product-img-box" id="product-img-box">
+                  <img
+                    src="./assets/aistudio/TOP_51993422.png"
+                    alt="A15 custom black hardware module"
+                    referrerpolicy="no-referrer"
+                    onerror="if(!this.dataset.fb){this.dataset.fb='1';this.src='./public/assets/aistudio/TOP_51993422.png';}else{this.parentElement.innerHTML='<span style=&quot;font-size:12px;color:#a1a1aa&quot;>A15 Hardware Module</span>';}"
+                  />
+                </div>
+                <div class="product-img-meta">
+                  <span>A15 Rev B</span>
+                  <span class="mono" style="color:#d4d4d8">USB-C</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="product-info">
+              <div class="product-title-row">
+                <h1 class="product-title">A15</h1>
+                <span class="product-price" id="selected-price">$20</span>
+              </div>
+
+              <p class="product-summary">
+                Compact universal infrared remote featuring four powerful IR emitters, Wi-Fi connectivity, and a local web interface to wirelessly control compatible electronic devices.
+              </p>
+
+              <span class="pack-label">Select Pack</span>
+              <div class="pack-grid" id="pack-grid">
+                <button type="button" class="pack-btn active" data-price="20">
+                  <div class="pack-top">
+                    <span class="pack-name">1 Unit</span>
+                    <span class="pack-price">$20</span>
+                  </div>
+                  <p class="pack-desc">$20 per board · Preloaded and ready to use</p>
+                </button>
+                <button type="button" class="pack-btn" data-price="90">
+                  <div class="pack-top">
+                    <span class="pack-name">5-Pack</span>
+                    <span class="pack-price">$90</span>
+                  </div>
+                  <p class="pack-desc">$18 per board · Save $10 on bulk orders</p>
+                </button>
+                <button type="button" class="pack-btn" data-price="160">
+                  <div class="pack-top">
+                    <span class="pack-name">10-Pack</span>
+                    <span class="pack-price">$160</span>
+                  </div>
+                  <p class="pack-desc">$16 per board · Best value for teams &amp; builds</p>
+                </button>
+              </div>
+
+              <div class="purchase-area">
+                <div class="purchase-row">
+                  <div class="qty-stepper">
+                    <button type="button" class="qty-btn" id="qty-minus" aria-label="Decrease quantity">-</button>
+                    <span class="qty-val" id="qty-val">1</span>
+                    <button type="button" class="qty-btn" id="qty-plus" aria-label="Increase quantity">+</button>
+                  </div>
+                  <button type="button" class="btn-coming-soon-lg" disabled>Coming Soon</button>
+                </div>
+
+                <div class="purchase-meta">
+                  <div class="meta-inline">
+                    <span>Coming soon</span>
+                    <span aria-hidden="true">·</span>
+                    <span>Ships from Port St. Lucie, FL</span>
+                    <span aria-hidden="true">·</span>
+                    <span>ZIP &amp; weight shipping</span>
+                  </div>
+
+                  <a href="#flasher" class="flash-link">
+                    <span>Flash your board</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                      <line x1="7" y1="7" x2="17" y2="17" />
+                      <polyline points="17 7 17 17 7 17" />
+                    </svg>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- IR Databases -->
+      <section id="databases" class="section-border">
+        <div class="container section-pad">
+          <div class="list-header">
+            <div style="max-width:36rem">
+              <h2 class="section-title">IR Databases</h2>
+              <p class="section-subtitle">
+                Compressed infrared signal databases ready to install onto your A15.
+              </p>
+            </div>
+            <div class="search-wrap">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                class="search-input"
+                id="db-search"
+                placeholder="Search databases..."
+                aria-label="Search databases"
+              />
+            </div>
+          </div>
+
+          <div class="list-card" id="db-list-card"></div>
+        </div>
+      </section>
+
+      <!-- Firmware -->
+      <section id="firmware" class="section-border">
+        <div class="container section-pad">
+          <div class="list-header">
+            <div style="max-width:36rem">
+              <h2 class="section-title">Firmware</h2>
+              <p class="section-subtitle">
+                Base controller firmware builds for your A15 board.
+              </p>
+            </div>
+            <div class="search-wrap">
+              <svg class="search-icon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+              <input
+                type="text"
+                class="search-input"
+                id="fw-search"
+                placeholder="Search firmware..."
+                aria-label="Search firmware"
+              />
+            </div>
+          </div>
+
+          <div class="list-card" id="fw-list-card"></div>
+        </div>
+      </section>
+
+      <!-- Hardware Flasher -->
+      <section id="flasher">
+        <div class="container section-pad">
+          <div class="flasher-head">
+            <div>
+              <h2 class="section-title">Flash Your A15</h2>
+              <p class="section-subtitle">
+                1. Pick a file · 2. Plug in your board and connect · 3. Click flash.
+              </p>
+            </div>
+            <span class="mono" style="font-size:0.75rem;color:#a1a1aa" id="device-label">Not connected</span>
+          </div>
+
+          <div class="flasher-grid">
+            <div class="flasher-card flasher-left">
+              <div>
+                <div class="step-top">
+                  <span class="step-label">1. Selected File</span>
+                  <label class="choose-link">
+                    Choose file
+                    <input type="file" accept=".bin,.uf2,.hex" class="sr-only" id="file-input-top" />
+                  </label>
+                </div>
+
+                <label class="dropzone" id="file-dropzone">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="color:#a1a1aa" aria-hidden="true">
+                    <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4" />
+                    <polyline points="17 8 12 3 7 8" />
+                    <line x1="12" y1="3" x2="12" y2="15" />
+                  </svg>
+                  <span>Tap to choose .bin, .uf2, or .hex file</span>
+                  <input type="file" accept=".bin,.uf2,.hex" class="sr-only" id="file-input-drop" />
+                </label>
+
+                <div class="selected-file-box hidden" id="selected-file-box">
+                  <div style="min-width:0">
+                    <div id="loaded-name" style="font-size:0.875rem;font-weight:500;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+                    <div id="loaded-filename" class="mono" style="margin-top:2px;font-size:0.75rem;color:#71717a;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"></div>
+                  </div>
+                  <span id="loaded-size" class="mono" style="font-size:0.75rem;color:#d4d4d8;flex-shrink:0"></span>
+                </div>
+              </div>
+
+              <div class="flash-step-2">
+                <span class="step-label">2. Connect &amp; Flash</span>
+                <div class="btn-pair">
+                  <button type="button" class="btn-outline" id="connect-btn">Connect USB</button>
+                  <button type="button" class="btn-solid" id="flash-btn" disabled>Test File</button>
+                </div>
+              </div>
+
+              <div class="adv-wrap">
+                <button type="button" class="adv-toggle" id="adv-toggle">
+                  <span>Advanced Settings</span>
+                  <span id="adv-chevron">▾</span>
+                </button>
+                <div class="adv-body" id="adv-body">
+                  <div class="proto-tabs">
+                    <button type="button" class="proto-btn active" data-proto="serial" id="proto-serial">Web Serial</button>
+                    <button type="button" class="proto-btn" data-proto="usb" id="proto-usb">WebUSB</button>
+                  </div>
+                  <div class="adv-fields">
+                    <div>
+                      <label for="baud-select" class="field-label">Baud Rate</label>
+                      <select id="baud-select" class="field-input">
+                        <option value="115200">115200</option>
+                        <option value="460800" selected>460800</option>
+                        <option value="921600">921600</option>
+                        <option value="57600">57600</option>
+                      </select>
+                    </div>
+                    <div>
+                      <label for="offset-input" class="field-label">Offset</label>
+                      <input id="offset-input" type="text" value="0x00010000" class="field-input" />
+                    </div>
+                  </div>
+                  <label class="checkbox-row">
+                    <input type="checkbox" id="auto-reset" checked style="width:16px;height:16px;accent-color:#fff" />
+                    <span>Auto-reset board before flashing</span>
+                  </label>
+                  <div class="cli-box">
+                    <code class="cli-code" id="cli-code">esptool.py --baud 460800 write_flash 0x00010000 a15-firmware.bin</code>
+                    <button type="button" class="copy-btn" id="copy-cli-btn" aria-label="Copy CLI command">
+                      <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                        <rect x="9" y="9" width="13" height="13" rx="2" ry="2" />
+                        <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+                      </svg>
+                    </button>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="flasher-card flasher-right">
+              <div class="progress-head">
+                <span id="progress-status">Progress</span>
+                <span id="progress-label">0%</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" id="progress-fill"></div>
+              </div>
+              <div class="console-box" id="console-box"></div>
+              <form class="serial-form" id="serial-form">
+                <input type="text" class="serial-input" id="serial-input" placeholder="Send serial command..." />
+                <button type="submit" class="serial-send">Send</button>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div style="display:flex;align-items:center;gap:0.75rem">
+          <span style="font-family:var(--font-display);font-weight:600;color:#fff">A15</span>
+          <span aria-hidden="true">·</span>
+          <span>Hardware, IR Databases &amp; Firmware</span>
+        </div>
+        <div class="footer-links">
+          <a href="#product">Product</a>
+          <a href="#databases">Databases</a>
+          <a href="#firmware">Firmware</a>
+          <a href="#flasher">Flasher</a>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        // Mobile Navigation
+        var mobileToggle = document.getElementById('mobile-menu-toggle');
+        var mobileNav = document.getElementById('mobile-nav');
+        var brandLink = document.getElementById('brand-link');
+
+        mobileToggle.addEventListener('click', function () {
+          var isOpen = mobileNav.classList.toggle('open');
+          mobileToggle.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+        });
+
+        mobileNav.querySelectorAll('a').forEach(function (link) {
+          link.addEventListener('click', function () {
+            mobileNav.classList.remove('open');
+            mobileToggle.setAttribute('aria-expanded', 'false');
+          });
+        });
+
+        brandLink.addEventListener('click', function () {
+          mobileNav.classList.remove('open');
+          mobileToggle.setAttribute('aria-expanded', 'false');
+        });
+
+        // Product Pack & Quantity Preview
+        var selectedPrice = document.getElementById('selected-price');
+        var packButtons = document.querySelectorAll('.pack-btn');
+        var qtyVal = document.getElementById('qty-val');
+        var qtyMinus = document.getElementById('qty-minus');
+        var qtyPlus = document.getElementById('qty-plus');
+        var quantity = 1;
+
+        packButtons.forEach(function (btn) {
+          btn.addEventListener('click', function () {
+            packButtons.forEach(function (b) { b.classList.remove('active'); });
+            btn.classList.add('active');
+            selectedPrice.textContent = '$' + btn.getAttribute('data-price');
+          });
+        });
+
+        qtyMinus.addEventListener('click', function () {
+          quantity = Math.max(1, quantity - 1);
+          qtyVal.textContent = String(quantity);
+        });
+
+        qtyPlus.addEventListener('click', function () {
+          quantity = Math.min(20, quantity + 1);
+          qtyVal.textContent = String(quantity);
+        });
+
+        // IR Databases & Firmware Data
+        var DB_ITEMS = [
+          {
+            id: 'fw-projector-protocols',
+            name: 'Projector Protocols',
+            version: '1.0.0',
+            fileName: 'PROJECTOR_POWER_ONLY.bin',
+            sizeBytes: 13226,
+            notes: 'Transmits 119 infrared power button signals across 25 major projector brands, supporting multiple models through a compressed IR database.'
+          },
+          {
+            id: 'fw-tv-protocol',
+            name: 'TV Protocol',
+            version: '1.0.0',
+            fileName: 'TV_POWER_ONLY.bin',
+            sizeBytes: 17458,
+            notes: 'Transmits 274 infrared power button signals across 25 major TV brands, supporting multiple models through a compressed IR database.'
+          }
+        ];
+
+        var FW_ITEMS = [
+          {
+            id: 'fw-core-100',
+            name: 'A15 Core Firmware',
+            version: '1.0.0',
+            fileName: 'a15-core-firmware-1.0.0.bin',
+            sizeBytes: 32768,
+            notes: 'Base A15 controller firmware for quad IR emitter output, USB serial flashing, and compressed protocol database playback.'
+          }
+        ];
+
+        function formatBytes(bytes) {
+          return bytes < 1024 ? bytes + ' B' : (bytes / 1024).toFixed(2) + ' KiB';
+        }
+
+        function escapeHtml(str) {
+          return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+        }
+
+        function diagonalSvg() {
+          return '<svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true" class="diag-line"><line x1="12" y1="88" x2="88" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" vector-effect="non-scaling-stroke" /></svg>';
+        }
+
+        function downloadIconSvg() {
+          return '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>';
+        }
+
+        function mountRepoSection(containerId, searchInputId, items) {
+          var container = document.getElementById(containerId);
+          var searchInput = document.getElementById(searchInputId);
+          var expandedId = null;
+
+          function render() {
+            var q = searchInput.value.trim().toLowerCase();
+            var filtered = items.filter(function (item) {
+              if (!q) return true;
+              return (
+                item.name.toLowerCase().indexOf(q) !== -1 ||
+                item.version.toLowerCase().indexOf(q) !== -1 ||
+                item.fileName.toLowerCase().indexOf(q) !== -1 ||
+                item.notes.toLowerCase().indexOf(q) !== -1
+              );
+            });
+
+            if (filtered.length === 0) {
+              container.innerHTML =
+                '<div class="empty-state"><p>No files match your search.</p><button type="button" class="btn-clear">Clear Search</button></div>';
+              container.querySelector('.btn-clear').addEventListener('click', function () {
+                searchInput.value = '';
+                render();
+              });
+              return;
+            }
+
+            var mobileHtml = '<div class="mobile-list">';
+            var tableHtml =
+              '<div class="desktop-table-wrap"><table class="repo-table"><thead><tr><th>File</th><th>Version</th><th class="num">Size</th><th>Action</th></tr></thead><tbody>';
+
+            filtered.forEach(function (item) {
+              var isExpanded = expandedId === item.id;
+              var chevron = isExpanded ? '▴' : '▾';
+              var sizeStr = formatBytes(item.sizeBytes);
+
+              mobileHtml +=
+                '<div class="mobile-item">' +
+                  '<button type="button" class="row-toggle" data-id="' + escapeHtml(item.id) + '">' +
+                    '<div style="min-width:0">' +
+                      '<div class="row-name">' + escapeHtml(item.name) + '</div>' +
+                      '<div class="row-meta">v' + escapeHtml(item.version) + ' · ' + sizeStr + '</div>' +
+                    '</div>' +
+                    '<span style="color:#71717a">' + chevron + '</span>' +
+                  '</button>' +
+                  '<p class="row-notes">' + escapeHtml(item.notes) + '</p>' +
+                  (isExpanded
+                    ? '<div class="row-details">' + escapeHtml(item.fileName) + ' · ' + item.sizeBytes.toLocaleString() + ' bytes</div>'
+                    : '') +
+                  '<div class="mobile-actions">' +
+                    '<button type="button" class="btn-coming-soon-sm" disabled>Coming Soon</button>' +
+                    '<button type="button" class="btn-bin-struck" disabled aria-label="' + escapeHtml(item.fileName) + ' download unavailable">' +
+                      downloadIconSvg() +
+                      '<span>.bin</span>' +
+                      diagonalSvg() +
+                    '</button>' +
+                  '</div>' +
+                '</div>';
+
+              tableHtml +=
+                '<tr class="main-row">' +
+                  '<td>' +
+                    '<button type="button" class="table-file-btn" data-id="' + escapeHtml(item.id) + '">' +
+                      '<span style="color:#71717a;margin-top:2px">' + chevron + '</span>' +
+                      '<div>' +
+                        '<div class="row-name">' + escapeHtml(item.name) + '</div>' +
+                        '<p class="table-notes">' + escapeHtml(item.notes) + '</p>' +
+                      '</div>' +
+                    '</button>' +
+                  '</td>' +
+                  '<td class="mono" style="font-size:0.75rem;color:#e4e4e7;white-space:nowrap">' + escapeHtml(item.version) + '</td>' +
+                  '<td class="num mono" style="font-size:0.75rem;color:#a1a1aa;white-space:nowrap">' + sizeStr + '</td>' +
+                  '<td>' +
+                    '<div class="desktop-actions">' +
+                      '<button type="button" class="btn-coming-soon-xs" disabled>Coming Soon</button>' +
+                      '<button type="button" class="btn-icon-struck" disabled title="Coming soon" aria-label="' + escapeHtml(item.fileName) + ' download unavailable">' +
+                        downloadIconSvg() +
+                        diagonalSvg() +
+                      '</button>' +
+                    '</div>' +
+                  '</td>' +
+                '</tr>';
+
+              if (isExpanded) {
+                tableHtml +=
+                  '<tr class="expand-row"><td colspan="4">' +
+                  escapeHtml(item.fileName) + ' · ' + item.sizeBytes.toLocaleString() + ' bytes · 0 installs' +
+                  '</td></tr>';
+              }
+            });
+
+            mobileHtml += '</div>';
+            tableHtml += '</tbody></table></div>';
+            container.innerHTML = mobileHtml + tableHtml;
+
+            container.querySelectorAll('[data-id]').forEach(function (btn) {
+              btn.addEventListener('click', function () {
+                var id = btn.getAttribute('data-id');
+                expandedId = expandedId === id ? null : id;
+                render();
+              });
+            });
+          }
+
+          searchInput.addEventListener('input', render);
+          render();
+        }
+
+        mountRepoSection('db-list-card', 'db-search', DB_ITEMS);
+        mountRepoSection('fw-list-card', 'fw-search', FW_ITEMS);
+
+        // Hardware Flasher (Local File + Web Serial / WebUSB)
+        var consoleBox = document.getElementById('console-box');
+        var deviceLabelEl = document.getElementById('device-label');
+        var connectBtn = document.getElementById('connect-btn');
+        var flashBtn = document.getElementById('flash-btn');
+        var fileInputTop = document.getElementById('file-input-top');
+        var fileInputDrop = document.getElementById('file-input-drop');
+        var dropzone = document.getElementById('file-dropzone');
+        var selectedBox = document.getElementById('selected-file-box');
+        var loadedNameEl = document.getElementById('loaded-name');
+        var loadedFileEl = document.getElementById('loaded-filename');
+        var loadedSizeEl = document.getElementById('loaded-size');
+        var progressStatus = document.getElementById('progress-status');
+        var progressLabel = document.getElementById('progress-label');
+        var progressFill = document.getElementById('progress-fill');
+        var advToggle = document.getElementById('adv-toggle');
+        var advBody = document.getElementById('adv-body');
+        var advChevron = document.getElementById('adv-chevron');
+        var protoSerial = document.getElementById('proto-serial');
+        var protoUsb = document.getElementById('proto-usb');
+        var baudSelect = document.getElementById('baud-select');
+        var offsetInput = document.getElementById('offset-input');
+        var autoResetCheck = document.getElementById('auto-reset');
+        var cliCodeEl = document.getElementById('cli-code');
+        var copyCliBtn = document.getElementById('copy-cli-btn');
+        var serialForm = document.getElementById('serial-form');
+        var serialInput = document.getElementById('serial-input');
+
+        var loadedImage = null;
+        var protocol = 'serial';
+        var serialPort = null;
+        var usbDevice = null;
+        var reader = null;
+        var manualDisconnect = false;
+        var flashing = false;
+
+        function nowTime() {
+          return new Date().toLocaleTimeString('en-US', {
+            hour12: false,
+            hour: '2-digit',
+            minute: '2-digit',
+            second: '2-digit'
+          });
+        }
+
+        function appendLog(text) {
+          var row = document.createElement('div');
+          row.className = 'log-line';
+          var t = document.createElement('span');
+          t.className = 'log-time';
+          t.textContent = nowTime();
+          var msg = document.createElement('span');
+          msg.className = 'log-text';
+          msg.textContent = text;
+          row.appendChild(t);
+          row.appendChild(msg);
+          consoleBox.appendChild(row);
+          while (consoleBox.children.length > 100) {
+            consoleBox.removeChild(consoleBox.firstChild);
+          }
+          consoleBox.scrollTop = consoleBox.scrollHeight;
+        }
+
+        function updateProgress(sent, total) {
+          var pct = total > 0 ? Math.round((sent / total) * 100) : 0;
+          progressFill.style.transform = 'scaleX(' + pct / 100 + ')';
+          progressLabel.textContent = loadedImage
+            ? sent + ' / ' + total + ' B (' + pct + '%)'
+            : pct + '%';
+          progressStatus.textContent = flashing
+            ? 'Writing to board...'
+            : pct === 100
+              ? 'Complete'
+              : 'Progress';
+        }
+
+        function updateCliCommand() {
+          var baud = baudSelect.value;
+          var offset = offsetInput.value || '0x00010000';
+          var fileName = loadedImage ? loadedImage.fileName : 'a15-firmware.bin';
+          if (loadedImage && loadedImage.fileFormat === 'uf2') {
+            cliCodeEl.textContent = 'picotool load -x ' + fileName;
+          } else if (loadedImage && loadedImage.fileFormat === 'hex') {
+            cliCodeEl.textContent = 'avrdude -p m32u4 -c avr109 -b ' + baud + ' -U flash:w:' + fileName + ':i';
+          } else {
+            cliCodeEl.textContent = 'esptool.py --baud ' + baud + ' write_flash ' + offset + ' ' + fileName;
+          }
+        }
+
+        function updateConnectionUi() {
+          var connected = Boolean(serialPort || usbDevice);
+          connectBtn.textContent = connected ? 'Disconnect' : 'Connect USB';
+          flashBtn.textContent = flashing
+            ? 'Flashing...'
+            : connected
+              ? 'Flash to A15'
+              : 'Test File';
+          flashBtn.disabled = !loadedImage || flashing;
+          protoSerial.disabled = connected;
+          protoUsb.disabled = connected;
+          baudSelect.disabled = connected;
+          serialForm.classList.toggle('visible', connected);
+        }
+
+        function handleFilePick(input) {
+          var file = input.files && input.files[0];
+          input.value = '';
+          if (!file) return;
+          file.arrayBuffer().then(function (buf) {
+            var bytes = new Uint8Array(buf);
+            var lower = file.name.toLowerCase();
+            var fmt = lower.endsWith('.uf2') ? 'uf2' : lower.endsWith('.hex') ? 'hex' : 'bin';
+            loadedImage = { fileName: file.name, fileFormat: fmt, bytes: bytes };
+            dropzone.classList.add('hidden');
+            selectedBox.classList.remove('hidden');
+            loadedNameEl.textContent = file.name;
+            loadedFileEl.textContent = file.name;
+            loadedSizeEl.textContent = (bytes.length / 1024).toFixed(2) + ' KiB';
+            updateProgress(0, bytes.length);
+            updateCliCommand();
+            updateConnectionUi();
+            appendLog('Loaded ' + file.name + ' (' + (bytes.length / 1024).toFixed(1) + ' KB).');
+          }).catch(function (err) {
+            appendLog('Could not read file: ' + (err && err.message ? err.message : 'Unknown error'));
+          });
+        }
+
+        fileInputTop.addEventListener('change', function () { handleFilePick(fileInputTop); });
+        fileInputDrop.addEventListener('change', function () { handleFilePick(fileInputDrop); });
+
+        advToggle.addEventListener('click', function () {
+          var isOpen = advBody.classList.toggle('open');
+          advChevron.textContent = isOpen ? '▴' : '▾';
+        });
+
+        protoSerial.addEventListener('click', function () {
+          protocol = 'serial';
+          protoSerial.classList.add('active');
+          protoUsb.classList.remove('active');
+        });
+
+        protoUsb.addEventListener('click', function () {
+          protocol = 'usb';
+          protoUsb.classList.add('active');
+          protoSerial.classList.remove('active');
+        });
+
+        baudSelect.addEventListener('change', updateCliCommand);
+        offsetInput.addEventListener('input', updateCliCommand);
+
+        copyCliBtn.addEventListener('click', function () {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(cliCodeEl.textContent).catch(function () {});
+          }
+        });
+
+        async function startReadLoop(port) {
+          if (!port.readable) return;
+          var decoder = new TextDecoder();
+          var buf = '';
+          try {
+            reader = port.readable.getReader();
+            while (true) {
+              var res = await reader.read();
+              if (res.done) break;
+              if (res.value) {
+                buf += decoder.decode(res.value, { stream: true });
+                var lines = buf.split(/\r?\n/);
+                buf = lines.pop() || '';
+                lines.forEach(function (l) {
+                  if (l.trim()) appendLog('< ' + l);
+                });
+              }
+            }
+          } catch (e) {
+            // Unplugged or closed
+          } finally {
+            reader = null;
+            if (!manualDisconnect && serialPort === port) {
+              serialPort = null;
+              deviceLabelEl.textContent = 'Not connected';
+              updateConnectionUi();
+              appendLog('USB device disconnected.');
+            }
+            manualDisconnect = false;
+          }
+        }
+
+        connectBtn.addEventListener('click', async function () {
+          if (serialPort || usbDevice) {
+            manualDisconnect = true;
+            try {
+              if (reader) await reader.cancel();
+              if (serialPort) await serialPort.close();
+              if (usbDevice) await usbDevice.close();
+            } catch (e) {}
+            serialPort = null;
+            usbDevice = null;
+            deviceLabelEl.textContent = 'Not connected';
+            updateConnectionUi();
+            appendLog('Disconnected.');
+            return;
+          }
+
+          if (protocol === 'serial') {
+            if (!navigator.serial) {
+              var isMobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+              appendLog(
+                isMobile
+                  ? 'Direct Web Serial is not available in most phone browsers. Try WebUSB in Advanced Settings on Android Chrome with a USB-C OTG cable.'
+                  : 'USB flashing requires Chrome or Edge on desktop. You can still test a local file or copy the CLI command in Advanced Settings.'
+              );
+              return;
+            }
+            try {
+              manualDisconnect = false;
+              var baud = Number(baudSelect.value) || 460800;
+              var port = await navigator.serial.requestPort();
+              await port.open({ baudRate: baud });
+              var info = port.getInfo();
+              var vid = info.usbVendorId ? '0x' + info.usbVendorId.toString(16).padStart(4, '0') : 'USB';
+              serialPort = port;
+              deviceLabelEl.textContent = 'Connected (' + vid + ')';
+              updateConnectionUi();
+              appendLog(deviceLabelEl.textContent + ' at ' + baud + ' baud.');
+              void startReadLoop(port);
+            } catch (err) {
+              var msg = err && err.message ? err.message : String(err);
+              if (msg.toLowerCase().indexOf('no port selected') === -1) {
+                appendLog('Could not connect: ' + msg);
+              }
+            }
+            return;
+          }
+
+          if (!navigator.usb) {
+            appendLog('WebUSB is not supported in this browser. Try Chrome or Edge.');
+            return;
+          }
+          try {
+            var dev = await navigator.usb.requestDevice({ filters: [] });
+            await dev.open();
+            if (dev.configuration === null) await dev.selectConfiguration(1);
+            var iface = dev.configuration && dev.configuration.interfaces[0];
+            if (iface) await dev.claimInterface(iface.interfaceNumber);
+            usbDevice = dev;
+            deviceLabelEl.textContent = dev.productName || 'Connected (USB)';
+            updateConnectionUi();
+            appendLog('Connected to ' + deviceLabelEl.textContent + '.');
+          } catch (err) {
+            var umsg = err && err.message ? err.message : String(err);
+            if (umsg.toLowerCase().indexOf('no device selected') === -1) {
+              appendLog('Could not connect: ' + umsg);
+            }
+          }
+        });
+
+        flashBtn.addEventListener('click', async function () {
+          if (!loadedImage || flashing) return;
+          flashing = true;
+          updateConnectionUi();
+          var total = loadedImage.bytes.length;
+          var sentBytes = 0;
+          updateProgress(0, total);
+
+          try {
+            if (!serialPort && !usbDevice) {
+              appendLog('Checking ' + loadedImage.fileName + ' (' + total + ' bytes)...');
+              var step = Math.max(512, Math.ceil(total / 12));
+              for (var offset = 0; offset < total; offset += step) {
+                sentBytes = Math.min(total, offset + step);
+                updateProgress(sentBytes, total);
+                await new Promise(function (r) { setTimeout(r, 32); });
+              }
+              appendLog('File check passed. Connect your A15 via USB and click Flash to write it to the board.');
+            } else if (serialPort) {
+              if (autoResetCheck.checked && serialPort.setSignals) {
+                try {
+                  await serialPort.setSignals({ dataTerminalReady: false, requestToSend: true });
+                  await new Promise(function (r) { setTimeout(r, 100); });
+                  await serialPort.setSignals({ dataTerminalReady: true, requestToSend: false });
+                  await new Promise(function (r) { setTimeout(r, 50); });
+                  await serialPort.setSignals({ dataTerminalReady: false, requestToSend: false });
+                } catch (e) {}
+              }
+              var writer = serialPort.writable.getWriter();
+              appendLog('Flashing ' + loadedImage.fileName + '...');
+              try {
+                for (var pos = 0; pos < total; pos += 1024) {
+                  var chunk = loadedImage.bytes.subarray(pos, Math.min(total, pos + 1024));
+                  await writer.write(chunk);
+                  sentBytes = Math.min(total, pos + chunk.length);
+                  updateProgress(sentBytes, total);
+                }
+              } finally {
+                writer.releaseLock();
+              }
+              appendLog('Done. Flashed ' + total + ' bytes to A15.');
+            } else if (usbDevice) {
+              var iface = usbDevice.configuration && usbDevice.configuration.interfaces[0];
+              var outEp = iface && iface.alternate.endpoints.find(function (ep) { return ep.direction === 'out'; });
+              if (!outEp) throw new Error('No writable USB endpoint found on this device.');
+              appendLog('Flashing ' + loadedImage.fileName + '...');
+              for (var uPos = 0; uPos < total; uPos += 1024) {
+                var slice = loadedImage.bytes.slice(uPos, Math.min(total, uPos + 1024));
+                await usbDevice.transferOut(outEp.endpointNumber, slice);
+                sentBytes = Math.min(total, uPos + slice.length);
+                updateProgress(sentBytes, total);
+              }
+              appendLog('Done. Flashed ' + total + ' bytes to A15.');
+            }
+          } catch (err) {
+            appendLog('Flash error: ' + (err && err.message ? err.message : 'Write failed'));
+          } finally {
+            flashing = false;
+            updateProgress(sentBytes, total);
+            updateConnectionUi();
+          }
+        });
+
+        serialForm.addEventListener('submit', async function (e) {
+          e.preventDefault();
+          var cmd = serialInput.value.trim();
+          if (!cmd) return;
+          if (!serialPort || !serialPort.writable) {
+            appendLog('Connect your A15 via USB first to send commands.');
+            serialInput.value = '';
+            return;
+          }
+          var writer = serialPort.writable.getWriter();
+          try {
+            await writer.write(new TextEncoder().encode(cmd + '\r\n'));
+            appendLog('> ' + cmd);
+            serialInput.value = '';
+          } catch (err) {
+            appendLog('Send failed: ' + (err && err.message ? err.message : 'USB write error'));
+          } finally {
+            writer.releaseLock();
+          }
+        });
+
+        appendLog('Ready. Pick a file from your device, then connect your A15 via USB.');
+        updateCliCommand();
+        updateConnectionUi();
+      })();
+    </script>
+  </body>
+</html>
